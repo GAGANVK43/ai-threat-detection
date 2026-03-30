@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Threat Detection System</title>
+<style>
+body { background:#0f172a; color:white; text-align:center; font-family:Arial;}
+.card { background:#1e293b; padding:20px; margin:20px; border-radius:10px;}
+input { padding:10px; margin:10px;}
+button { padding:10px; background:#38bdf8; border:none;}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Malware & Phishing Detection</h1>
+
+<div class="card">
+    <h3>Phishing Check</h3>
+    <input id="url" placeholder="Enter URL"><br>
+
+    <h3>Malware Check</h3>
+    <input id="file_size" placeholder="File Size"><br>
+    <input id="process_count" placeholder="Process Count"><br>
+
+    <button onclick="check()">Analyze</button>
+</div>
+
+<h2 id="result"></h2>
+
+<script>
+async function check(){
+    let url = document.getElementById("url").value;
+    let file_size = document.getElementById("file_size").value;
+    let process_count = document.getElementById("process_count").value;
+
+    let res = await fetch('/api/check',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            url:url,
+            file_size:file_size,
+            process_count:process_count
+        })
+    });
+
+    let data = await res.json();
+    document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
